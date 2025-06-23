@@ -1,6 +1,5 @@
 import os
 import logging
-from typing import Optional
 
 from tavily import TavilyClient
 
@@ -31,7 +30,7 @@ class WebSearch(BaseTool):
         {'text_input': {'query': 'What is the boiling point of water?'}, 'code_input': {'query': 'What is the boiling point of water?'}, 'output': {'result': 'The boiling point of water at sea level is 100°C (212°F).'}},
     ]
 
-    def __init__(self, tavily_api_key: Optional[str] = None, init=True, interface='code'):
+    def __init__(self, tavily_api_key: str | None = None, init: bool = True, interface: str = 'code'):
         if tavily_api_key is None:
             tavily_api_key = os.getenv("TAVILY_API_KEY", None)
         if tavily_api_key is None:

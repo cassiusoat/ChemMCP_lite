@@ -1,149 +1,255 @@
-# ChemMCP
+# ChemMCP - 化学分子计算平台
 
-<img src="site/assets/img/icon_text_logo.png" alt="ChemMCP Banner" style="zoom:20%;" />
+ChemMCP是一个基于模型上下文协议(MCP)的化学分子计算工具集合，提供19个专业的化学分子处理工具。
 
-See our website and document at [osu-nlp-group.github.io/ChemMCP](https://osu-nlp-group.github.io/ChemMCP/).
+## 🚀 快速开始
 
-Join our [Discord community](https://discord.gg/sfZ26Qt3) to discuss ChemMCP, get help, and build together!
+### 环境要求
+- Python 3.11+ (推荐Python 3.11或3.12)
+- Conda 环境管理器
 
-The current ChemMCP tools are mostly extended and updated from our prior work [ChemToolAgent](https://osu-nlp-group.github.io/ChemToolAgent/). Please check it for the tools' benefits in chemistry tasks.
+### 安装步骤
 
-## What is this?
-
-ChemMCP is **an easy-to-use and extensible chemistry toolkit for LLMs and AI assistants**, compatible with the [Model Context Protocol (MCP)](https://modelcontextprotocol.org/). By integrating **powerful chemistry tools**, ChemMCP can **make general AI models capable of chemistry capabilities**, performing molecular analysis, property prediction, and reaction synthesis tasks, without requiring domain-specific training. ChemMCP can also be easily integrated in your research for data processing, agentic applications, and more.
-
-[MCP (Model Context Protocol)](https://modelcontextprotocol.io/introduction) is a framework that allows AI models to access external tools and resources through a standardized interface. ChemMCP leverages this architecture to bridge the gap between general-purpose AI models and specialized chemistry tools, enabling seamless integration of chemistry expertise into AI workflows.
-
-Specifically, ChemMCP provides the following key features:
-
-- **🔌 Plug-and-Play Chemistry Tools for AI Assistants**: ChemMCP tools can be integrated into any [MCP-enabled LLM clients](https://github.com/punkpeye/awesome-mcp-clients) in just minutes, allowing researchers to augment LLMs with chemistry capabilities without additional training.
-- **🛠️ Standalone Toolkit for Custom Workflows**: With its decoupled design and unified interfaces, ChemMCP tools can be easily imported into your workflow, to process data, assemble pipeline steps, or build bespoke agentic applications — via MCP or Python, whichever you prefer.
-- **🤖 Native RL Agent Framework**: ChemMCP natively supports multi-turn interactive loops between agents and tool, providing an ideal infrastructure and testbed for scientific tool-using agents.
-- **📦 Modular and Extensible Design**: Adding a new tool is as simple as writing a Python file (see [here](https://osu-nlp-group.github.io/ChemMCP/dev-guide/)). All tools follow a consistent schema, ensuring clear interfaces, easy maintenance, and automatic documentation.
-
-We will continue to add and maintain tools in ChemMCP. **You are more than welcome to contribute, such as giving us your feedback, maining existing tools, or adding new tools!**
-
-## Get Started
-
-[This document](https://osu-nlp-group.github.io/ChemMCP/get-started/) will help you quickly set up and start using ChemMCP.
-
-## Tool List
-
-Based on the functions, the tools can be divided into general tools, molecule tools, and reaction tools:
-
-- **General Tools**: Provide broad information retrieval and web searching.
-- **Molecule Tools**: Offer various analyses, predictions, and conversions related to chemical compounds and their properties.
-- **Reaction Tools**: Predict products of chemical reactions and suggest potential reactants for synthesizing given products.
-
-Check the updated full list of tools [here](https://osu-nlp-group.github.io/ChemMCP/tools/).
-
-## Citation
-
-If ChemMCP is valuable to your research or development, please kindly cite our work.
-
-```
-@misc{yu2025chemmcp,
-  author       = {Botao Yu and Huan Sun},
-  title        = {ChemMCP: An Easy-to-Use and Extensible Toolkit for Chemistry Agents},
-  year         = {2025},
-  url          = {https://osu-nlp-group.github.io/ChemMCP/},
-  note         = {2025-06-05-01},
-}
-
-@article{yu2024chemtoolagent,
-    title={ChemToolAgent: The Impact of Tools on Language Agents for Chemistry Problem Solving},
-    author={Botao Yu and Frazier N. Baker and Ziru Chen and Garrett Herb and Boyu Gou and Daniel Adu-Ampratwum and Xia Ning and Huan Sun},
-    journal={arXiv preprint arXiv:2411.07228},
-    year={2024}
-}
+1. 创建conda环境：
+```bash
+conda create -n chemmcp python=3.11
+conda activate chemmcp
 ```
 
+2. 安装依赖：
+```bash
+pip install -r requirements.txt
+```
 
-## Ethical and Resonsible Use Statement
+3. 安装ChemMCP：
+```bash
+pip install -e .
+```
 
-ChemMCP is an open-source toolkit that integrates language models and agents with chemistry tools and publicly available chemical data to support AI for Science research. While ChemMCP offers powerful capabilities, it is essential to acknowledge potential risks associated with its use.
+### 安装选项
 
-1. **Safety and Responsibility**
+ChemMCP提供灵活的安装选项，您可以根据需要选择：
 
-   ChemMCP includes a safety-check tool designed to help identify hazardous molecules; however, the toolkit itself does not enforce its use. Because ChemMCP is not a standalone agent but rather an open-source resource, we cannot guarantee that every user will employ safety measures.
+#### 选项1: 基础安装（推荐）
+```bash
+# 安装核心依赖，支持17个工具
+pip install -r requirements.txt
+```
+**支持的工具**: 除`MoleculeCaptioner`和`MoleculeGenerator`外的所有工具
 
-   Large language models paired with ChemMCP often incorporate their own safety mechanisms, which typically refuse requests involving illegal or unethical applications. Nonetheless, users bear full responsibility for ensuring that all activities comply with applicable safety protocols and legal requirements.
+#### 选项2: 完整安装（包含AI工具）
+```bash
+# 方式A: 使用可选依赖组
+pip install -e ".[ai]"
 
-   As ChemMCP accesses only publicly available tools and data, we disclaim liability for any dangerous or illicit use. Users must verify that their workflows are safe, lawful, and ethically sound.
+# 方式B: 手动安装AI依赖
+pip install -r requirements.txt
+pip install transformers>=4.20.0 torch>=1.9.0
+```
+**支持的工具**: 全部19个工具，包括AI驱动的分子描述和生成功能
 
-2. **Intended Use**
+#### 选项3: 开发环境
+```bash
+# 安装所有依赖和开发工具
+pip install -e ".[all,dev]"
+```
 
-   ChemMCP is provided solely for legitimate research, educational, and investigative purposes.
+### 配置环境变量
 
-   Under no circumstances should ChemMCP be used to design, manufacture, or recommend harmful substances (e.g., chemical toxins or weapons). Any attempt to exploit the toolkit for malicious ends violates our terms and ethical guidelines.
+根据使用的工具设置相应的API密钥：
 
-3. **Limitations and Disclaimer**
+```bash
+# 网络搜索工具所需（必需）
+export TAVILY_API_KEY="your_tavily_api_key"
 
-   ChemMCP does not guarantee the accuracy, completeness, or safety of its outputs. All computations and inferences are provided "as is," without warranties of any kind.
+# LLM工具所需（必需）
+export LLM_MODEL_NAME="openai/gpt-4o"
+export OPENAI_API_KEY="your_openai_api_key"
 
-   We are not liable for any direct or indirect consequences—financial, legal, or otherwise—that arise from using ChemMCP. Users should independently validate results before applying them in critical or hazardous contexts.
+# ChemSpace工具所需（可选，仅在PubChem查找失败时作为后备）
+export CHEMSPACE_API_KEY="your_chemspace_api_key"
+```
 
-4. **Contributions and Safeguards**
+## 🔧 工具列表
 
-   We encourage community contributions that enhance ChemMCP's safety features and promote responsible use. Contributors must document any identified risks, potential failure modes, and mitigation strategies when introducing new tools or data sources.
+### 1. WebSearch - 网络搜索
+**功能**: 执行网络搜索以获取化学相关信息
+**输入**: 搜索查询字符串
+**输出**: 搜索结果和相关链接
 
-   Before merging new functionality, maintainers should review proposed changes for possible misuse scenarios and update documentation accordingly.
+### 2. MoleculeWeight - 分子量计算
+**功能**: 计算分子的分子量
+**输入**: SMILES分子结构字符串
+**输出**: 分子量数值
 
-5. **User Agreement**
+### 3. MoleculeAtomCount - 原子计数
+**功能**: 统计分子中各种原子的数量
+**输入**: SMILES分子结构字符串
+**输出**: 各原子类型的数量统计
 
-   By installing or invoking ChemMCP, you agree to:
+### 4. MoleculeSimilarity - 分子相似性
+**功能**: 计算两个分子的Tanimoto相似度
+**输入**: 两个SMILES分子结构字符串
+**输出**: 相似度分数（0-1）
 
-   1. Use the toolkit in compliance with all applicable laws, regulations, and institutional policies.
-   2. Apply reasonable safety checks—both human and automated—when handling potentially hazardous data or compounds.
-   3. Refrain from any activity that could facilitate the creation, distribution, or use of harmful substances.
-   4. Accept full responsibility for your use of ChemMCP and any outcomes that result from its deployment.
+### 5. FunctionalGroups - 官能团识别
+**功能**: 识别分子中存在的官能团
+**输入**: SMILES分子结构字符串
+**输出**: 检测到的官能团列表
 
-## License
+### 6. SmilesCanonicalization - SMILES标准化
+**功能**: 将SMILES字符串转换为标准化形式
+**输入**: SMILES分子结构字符串
+**输出**: 标准化的SMILES字符串
 
-ChemMCP is distributed under the [Apache License 2.0](https://choosealicense.com/licenses/apache-2.0/). The toolkit's implementation depends heavily on open-source projects—most notably [RDKit](https://github.com/rdkit/rdkit) (BSD 3-Clause) and the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) (MIT). Additional main open-source dependencies (whose code is used in whole or in part) and any required hosted services or software are listed in the table below. By using ChemMCP and its tools, you agree to comply with all referenced licenses and terms of service.
+### 7. Iupac2Smiles - IUPAC名称转SMILES
+**功能**: 将IUPAC化学名称转换为SMILES格式
+**输入**: IUPAC化学名称
+**输出**: 对应的SMILES字符串
 
-| **Tool Name**               | **Primary Open-Source Dependencies** | **Hosted Service / Software** |
-|-------------------------|-------|-------|
-| BbbpPredictor          | [Uni-Mol](https://github.com/deepmodeling/Uni-Mol) (MIT), [Uni-Core](https://github.com/dptech-corp/Uni-Core) (MIT) | - |
-| ForwardSynthesis       | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT), [rxn4chemistry](https://github.com/rxn4chemistry/rxn4chemistry) (MIT) | [IBM RXN for Chemistry](https://rxn.app.accelerate.science/) |
-| FunctionalGroups       | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT) | - |
-| HivInhibitorPredictor  | [Uni-Mol](https://github.com/deepmodeling/Uni-Mol) (MIT), [Uni-Core](https://github.com/dptech-corp/Uni-Core) (MIT) | - |
-| Iupac2Smiles           | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT), [molbloom](https://github.com/whitead/molbloom) (MIT), [PubChemPy](https://github.com/mcs07/PubChemPy) (MIT) | [PubChem](https://pubchem.ncbi.nlm.nih.gov/), [ChemSpace](https://chem-space.com/) |
-| LogDPredictor          | [Uni-Mol](https://github.com/deepmodeling/Uni-Mol) (MIT), [Uni-Core](https://github.com/dptech-corp/Uni-Core) (MIT) | - |
-| MoleculeAtomCount      | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT) | - |
-| MoleculeCaptioner      | [MolT5](https://github.com/blender-nlp/MolT5) (BSD 3-Clause) | - |
-| MoleculeGenerator      | [MolT5](https://github.com/blender-nlp/MolT5) (BSD 3-Clause) | - |
-| MoleculeModifier       | [synspace](https://github.com/whitead/synspace) (MIT) | - |
-| MoleculePrice          | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT) | [ChemSpace](https://chem-space.com/) |
-| MoleculeSimilarity     | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT) | - |
-| MoleculeSmilesCheck    | - | - |
-| MoleculeVisualizer     | - | - |
-| MoleculeWeight         | - | - |
-| Name2Smiles            | [PubChemPy](https://github.com/mcs07/PubChemPy) (MIT) | - |
-| PatentCheck           | [molbloom](https://github.com/whitead/molbloom) (MIT) | - |
-| PubchemSearch         | - | [PubChem](https://pubchem.ncbi.nlm.nih.gov/) |
-| PubchemSearchQA       | - | [PubChem](https://pubchem.ncbi.nlm.nih.gov/), Custom LLMs |
-| PythonExecutor        | [Jupyter Notebook](https://github.com/jupyter/notebook) (BSD 3-Clause) | [docker](https://www.docker.com/) |
-| ReactionSmilesCheck   | - | - |
-| Retrosynthesis        | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT), [rxn4chemistry](https://github.com/rxn4chemistry/rxn4chemistry) (MIT) | [IBM RXN for Chemistry](https://rxn.app.accelerate.science/) |
-| SafetyCheck           | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT) | [PubChem](https://pubchem.ncbi.nlm.nih.gov/), Custom LLMs |
-| Selfies2Smiles        | [selfies](https://github.com/aspuru-guzik-group/selfies) (Apache License 2.0) | - |
-| SideEffectPredictor   | [Uni-Mol](https://github.com/deepmodeling/Uni-Mol) (MIT), [Uni-Core](https://github.com/dptech-corp/Uni-Core) (MIT) | - |
-| Smiles2Cas            | [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) (MIT) | [PubChem](https://pubchem.ncbi.nlm.nih.gov/) |
-| Smiles2Formula        | - | [PubChem](https://pubchem.ncbi.nlm.nih.gov/) |
-| Smiles2Iupac          | [PubChemPy](https://github.com/mcs07/PubChemPy) (MIT) | [PubChem](https://pubchem.ncbi.nlm.nih.gov/) |
-| Smiles2Selfies        | [selfies](https://github.com/aspuru-guzik-group/selfies) (Apache License 2.0) | - |
-| SmilesCanonicalization| [LlaSMol](https://github.com/OSU-NLP-Group/LLM4Chem) (MIT) | - |
-| SolubilityPredictor   | [Uni-Mol](https://github.com/deepmodeling/Uni-Mol) (MIT), [Uni-Core](https://github.com/dptech-corp/Uni-Core) (MIT) | - |
-| ToxicityPredictor     | [Uni-Mol](https://github.com/deepmodeling/Uni-Mol) (MIT), [Uni-Core](https://github.com/dptech-corp/Uni-Core) (MIT) | - |
-| WebSearch            | [tavily-python](https://github.com/tavily-ai/tavily-python) (MIT) | [Tavily](https://www.tavily.com/) |
+### 8. Smiles2Iupac - SMILES转IUPAC名称
+**功能**: 将SMILES格式转换为IUPAC化学名称
+**输入**: SMILES分子结构字符串
+**输出**: 对应的IUPAC化学名称
 
-Note: The cells with `-` indicate that this tool is originally created by us and does not directly rely on OSS other than RDKit and MCP, or does not use external hosted services and software.
+### 9. Smiles2Formula - SMILES转分子式
+**功能**: 将SMILES格式转换为分子式
+**输入**: SMILES分子结构字符串
+**输出**: 分子式（如C2H6O）
 
+### 10. Name2Smiles - 通用名称转SMILES
+**功能**: 将化学物质的通用名称转换为SMILES格式
+**输入**: 化学物质名称
+**输出**: 对应的SMILES字符串
 
+### 11. Selfies2Smiles - SELFIES转SMILES
+**功能**: 将SELFIES格式转换为SMILES格式
+**输入**: SELFIES字符串
+**输出**: 对应的SMILES字符串
 
-**Disclaimer**:
+### 12. Smiles2Selfies - SMILES转SELFIES
+**功能**: 将SMILES格式转换为SELFIES格式
+**输入**: SMILES分子结构字符串
+**输出**: 对应的SELFIES字符串
 
-- Any open-source software dependency not explicitly identified in the table above—including any indirect or transitive dependencies introduced by packages such as RDKit or PyTorch—remains subject to the terms of its own license. For a complete inventory of all dependencies and their corresponding license obligations, users should consult the project's requirements.txt file or employ a license-compliance utility (for example, pip-licenses).
-- Hosted services and application programming interfaces (APIs) referenced herein—for instance, IBM RXN for Chemistry, PubChem, or externally hosted language models—are each governed by their own Terms of Service, Acceptable Use Policies, or equivalent contractual agreements. Users are responsible for reviewing and adhering to all applicable terms and conditions imposed by the providers of these external services.
-- Our software is constructed based on open-source code and data, and we respect their creators' ownership and intellectual property. Additionally, many tools are also based on some hosted services and software, and we believe their terms for use are compatible with our research purpose. In the above table, we have made our best effort to list their repositories/websites and provide their licenses. We welcome requests from the original authors or developers to modify or remove relevant tools if needed.
+### 13. Smiles2Cas - SMILES转CAS号
+**功能**: 将SMILES格式转换为CAS登记号
+**输入**: SMILES分子结构字符串
+**输出**: 对应的CAS登记号
+
+### 14. MoleculeSmilesCheck - SMILES验证
+**功能**: 验证SMILES字符串的语法正确性
+**输入**: SMILES分子结构字符串
+**输出**: 验证结果（有效/无效）
+
+### 15. ReactionSmilesCheck - 反应SMILES验证
+**功能**: 验证反应SMILES字符串的语法正确性
+**输入**: 反应SMILES字符串
+**输出**: 验证结果（有效/无效）
+
+### 16. MoleculeVisualizer - 分子可视化
+**功能**: 生成分子的2D结构图
+**输入**: SMILES分子结构字符串
+**输出**: 分子结构图像
+
+### 17. MoleculeCaptioner - 分子描述生成
+**功能**: 使用AI生成分子的文字描述
+**输入**: SMILES分子结构字符串
+**输出**: 分子的详细文字描述
+
+### 18. MoleculeGenerator - 分子生成
+**功能**: 使用AI根据描述生成分子结构
+**输入**: 分子描述文本
+**输出**: 对应的SMILES分子结构
+
+### 19. MoleculeModifier - 分子修饰
+**功能**: 对分子进行化学修饰和衍生化
+**输入**: SMILES分子结构字符串
+**输出**: 修饰后的分子结构选项
+
+## 📖 使用示例
+
+```bash
+# 启动MCP服务器，使用特定工具
+python -m chemmcp --tools WebSearch MoleculeWeight MoleculeAtomCount
+
+# 或使用所有工具
+python -m chemmcp --tools WebSearch MoleculeWeight MoleculeAtomCount MoleculeSimilarity FunctionalGroups SmilesCanonicalization Iupac2Smiles Smiles2Iupac Smiles2Formula Name2Smiles Selfies2Smiles Smiles2Selfies Smiles2Cas MoleculeSmilesCheck ReactionSmilesCheck MoleculeVisualizer MoleculeCaptioner MoleculeGenerator MoleculeModifier
+```
+
+## 🔧 MCP配置
+
+在您的MCP客户端配置文件中添加以下配置：
+
+```json
+{
+  "mcpServers": {
+    "ChemMCP": {
+      "command": "/opt/miniconda3/envs/chemmcp/bin/python",  // 如何找到路径: conda activate chemmcp && which python
+      "args": [
+        "-m", "chemmcp", 
+        "--tools", 
+        "WebSearch", 
+        "MoleculeWeight",
+        "MoleculeAtomCount",
+        "MoleculeSimilarity", 
+        "FunctionalGroups",
+        "SmilesCanonicalization",
+        "Iupac2Smiles",
+        "Smiles2Iupac",
+        "Smiles2Formula",
+        "Name2Smiles",
+        "Selfies2Smiles",
+        "Smiles2Selfies",
+        "Smiles2Cas",
+        "MoleculeSmilesCheck",
+        "ReactionSmilesCheck",
+        "MoleculeVisualizer",
+        "MoleculeCaptioner",
+        "MoleculeGenerator", 
+        "MoleculeModifier"
+      ],
+      "toolCallTimeoutMillis": 300000,
+      "env": {
+        "TAVILY_API_KEY": "your_tavily_api_key_here",
+        "LLM_MODEL_NAME": "openai/gpt-4o",
+        "OPENAI_API_KEY": "your_openai_api_key_here",
+        "CHEMSPACE_API_KEY": "your_chemspace_api_key_here",  // 可选：仅在需要额外数据库查找时使用
+        "PATH": "/opt/miniconda3/envs/chemmcp/bin:/usr/local/bin:/usr/bin:/bin"  // 如何找到路径: conda activate chemmcp && echo $PATH
+      }
+    }
+  }
+}
+```
+
+**注意**: 
+- **如何找到正确的Python路径**:
+  ```bash
+  # 激活您的conda环境
+  conda activate chemmcp
+  # 查看Python路径
+  which python
+  # 复制输出的路径并替换上面配置中的路径
+  ```
+- 请将API密钥替换为您的实际密钥
+- **CHEMSPACE_API_KEY是可选的**：只有`Iupac2Smiles`工具在PubChem查找失败时才会使用ChemSpace作为后备数据库
+- 确保您的Python环境版本为3.11或更高版本
+
+## 🛠️ 依赖项
+
+- **RDKit**: 分子处理和计算的核心库
+- **PubChemPy**: PubChem数据库接口
+- **SELFIES**: 分子的自引用嵌入式字符串表示
+- **rdchiral**: 手性分子处理
+- **synspace**: 分子空间探索和修饰
+- **tavily-python**: 网络搜索API
+- **litellm**: 统一的LLM API接口
+- **requests**: HTTP请求库
+
+## 📄 许可证
+
+本项目采用MIT许可证。详见LICENSE文件。
+
+---
+
+**注意**: 使用某些工具需要相应的API密钥。请确保在使用前正确设置环境变量。

@@ -1,6 +1,11 @@
-from transformers import T5Tokenizer, T5ForConditionalGeneration
+try:
+    from transformers import T5Tokenizer, T5ForConditionalGeneration
+    TRANSFORMERS_AVAILABLE = True
+except ImportError:
+    TRANSFORMERS_AVAILABLE = False
 
 from ..utils.base_tool import BaseTool
+from ..utils.errors import ChemMCPToolInitError
 from ..utils.mcp_app import ChemMCPManager, run_mcp_server
 
 
@@ -18,35 +23,41 @@ class MoleculeGenerator(BaseTool):
     code_input_sig = [('description', 'str', 'N/A', 'Textual description of the molecule.')]
     output_sig = [('smiles', 'str', 'SMILES representation of the molecule.')]
     examples = [
-        {'code_input': {'description': 'The molecule is an ether in which the oxygen atom is linked to two ethyl groups. It has a role as an inhalation anaesthetic, a non-polar solvent and a refrigerant. It is a volatile organic compound and an ether.'}, 'text_input': {'description': 'The molecule is an ether in which the oxygen atom is linked to two ethyl groups. It has a role as an inhalation anaesthetic, a non-polar solvent and a refrigerant. It is a volatile organic compound and an ether.'}, 'output': {'smiles': 'CCO\n\nNote: This is a generated SMILES and may not be accurate. Please double check the result.'}},
+        {'code_input': {'description': 'The molecule is an ether in which the oxygen atom is linked to two ethyl groups. It has a role as an inhalation anaesthetic, a non-polar solvent and a refrigerant. It is a volatile organic compound and an ether.'}, 'text_input': {'description': 'The molecule is an ether in which the oxygen atom is linked to two ethyl groups. It has a role as an inhalation anaesthetic, a non-polar solvent and a refrigerant. It is a volatile organic compound and an ether.'}, 'output': {'smiles': 'CCOCC'}},
     ]
     oss_dependencies = [
         ("MolT5", "https://github.com/blender-nlp/MolT5", "BSD 3-Clause")
     ]
     services_and_software = []
 
-    def __init__(self, init=True, interface='text') -> None:
-        self.tokenizer, self.model = None, None
-        super().__init__(init, interface=interface)
+    def __init__(self, init: bool = True, interface: str = 'code'):
+        # 由于需要transformers库，延迟到实际使用时再初始化模块
+        # 这样可以避免在工具注册时就需要transformers库
+        super().__init__(init=False, interface=interface)
 
     def _init_modules(self):
-        self.tokenizer, self.model = self.__load_molt5()
+        if not TRANSFORMERS_AVAILABLE:
+            raise ChemMCPToolInitError("The 'transformers' library is required for MoleculeGenerator. Please install it with: pip install transformers")
         
-    def __load_molt5(self):
-        tokenizer = T5Tokenizer.from_pretrained("laituan245/molt5-large-caption2smiles", model_max_length=512)
-        model = T5ForConditionalGeneration.from_pretrained('laituan245/molt5-large-caption2smiles')
-        return tokenizer, model
-    
-    def _run_molt5(self, text):
-        if self.tokenizer is None or self.model is None:
-            self._init_modules()
-        input_ids = self.tokenizer(text, return_tensors="pt").input_ids
-        outputs = self.model.generate(input_ids, num_beams=5, max_length=512)
-        smiles = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
-        return smiles
-    
+        # Load pre-trained model and tokenizer
+        model_name = "laituan245/molt5-large-caption2smiles"
+        self.tokenizer = T5Tokenizer.from_pretrained(model_name, model_max_length=512)
+        self.model = T5ForConditionalGeneration.from_pretrained(model_name)
+
     def _run_base(self, description: str) -> str:
-        return self._run_molt5(description) + "\n\nNote: This is a generated SMILES and may not be accurate. Please double check the result."
+        # 只在实际使用时才初始化模块
+        if not hasattr(self, 'tokenizer') or not hasattr(self, 'model'):
+            if not TRANSFORMERS_AVAILABLE:
+                raise ChemMCPToolInitError("The 'transformers' library is required for MoleculeGenerator. Please install it with: pip install transformers")
+            self._init_modules()
+            
+        input_text = description
+        input_ids = self.tokenizer(input_text, return_tensors="pt").input_ids
+        
+        outputs = self.model.generate(input_ids, max_length=512, num_beams=5, early_stopping=True)
+        smiles = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
+        
+        return smiles
 
 
 if __name__ == "__main__":

@@ -1,4 +1,9 @@
-import molbloom
+try:
+    import molbloom
+    MOLBLOOM_AVAILABLE = True
+except ImportError:
+    MOLBLOOM_AVAILABLE = False
+
 import pandas as pd
 import requests
 
@@ -94,9 +99,7 @@ class ChemSpace:
         count: retrieve data for this many substances max.
         """
 
-        def purchasable_check(
-            s,
-        ):
+        def purchasable_check(s):
             if not is_smiles(s):
                 try:
                     s = self.convert_mol_rep(s, "smiles")
@@ -104,6 +107,9 @@ class ChemSpace:
                     return "Error: Invalid SMILES string."
 
             """Checks if molecule is available for purchase (ZINC20)"""
+            if not MOLBLOOM_AVAILABLE:
+                return False  # Skip molbloom check if not available
+            
             try:
                 r = molbloom.buy(s, canonicalize=True)
             except:

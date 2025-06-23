@@ -1,26 +1,14 @@
 import importlib
 
 _tool_module_map = {
-    "WebSearch":    "web_search",
+    "WebSearch": "web_search",
     "MoleculeCaptioner": "molecule_captioner",
     "MoleculeGenerator": "molecule_generator",
-    "PubchemSearchQA": "pubchem_search_qa",
-    "PubchemSearch": "pubchem_search",  # Not registerred as an MCP tool
-    "ForwardSynthesis": "forward_synthesis",
-    "Retrosynthesis": "retrosynthesis",
     "MoleculeSimilarity": "molecule_similarity",
     "MoleculeWeight": "molecule_weight",
     "FunctionalGroups": "functional_groups",
     "SmilesCanonicalization": "smiles_canonicalization",
     "MoleculeAtomCount": "molecule_atom_count",
-    "MoleculePrice": "molecule_price",
-    "PatentCheck": "patent_check",
-    "SolubilityPredictor": "solubility_predictor",
-    "LogDPredictor": "logd_predictor",
-    "BbbpPredictor": "bbbp_predictor",
-    "ToxicityPredictor": "toxicity_predictor",
-    "HivInhibitorPredictor": "hiv_inhibitor_predictor",
-    "SideEffectPredictor": "side_effect_predictor",
     "Iupac2Smiles": "iupac2smiles",
     "Smiles2Iupac": "smiles2iupac",
     "Smiles2Formula": "smiles2formula",
@@ -30,9 +18,7 @@ _tool_module_map = {
     "MoleculeSmilesCheck": "molecule_smiles_check",
     "ReactionSmilesCheck": "reaction_smiles_check",
     "Smiles2Cas": "smiles2cas",
-    "SafetyCheck": "safety_check",
     "MoleculeModifier": "molecule_modifier",
-    "PythonExecutor": "python_executor",
     "MoleculeVisualizer": "molecule_visualizer",
 }
 

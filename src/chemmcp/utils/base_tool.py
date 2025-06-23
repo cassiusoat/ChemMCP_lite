@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 import logging
 import inspect
-from typing import Dict, List, Tuple, Literal, Any, Optional
+from typing import Dict, List, Tuple, Literal, Any, Optional, Union
 from pydantic import BaseModel, Field, field_validator, ConfigDict, ValidationError, ValidationInfo
 
 from .errors import ChemMCPToolMetadataError
@@ -16,15 +16,15 @@ class ToolMeta(BaseModel):
     func_name: str = Field(..., description="The function name of the tool.", min_length=1)
     description: str = Field(..., description="The description of the tool.", min_length=1)
     implementation_description: str = Field(..., description="The implementation description of the tool.", min_length=1)
-    oss_dependencies: List[Tuple[str, str, Optional[str]]] = Field(..., description="The implementation sources of the tool. For example, if the code is borrowed from another project, then it should be listed here. Each element is a tuple of (source_name, source_url, source license (None if unknown)).")
-    services_and_software: List[Tuple[str, Optional[str]]] = Field(..., description="The services and software that the tool depends on. Each element is a tuple of (service_name, service_url).")
-    categories: List[Literal["Molecule", "Reaction", "General"]] = Field(..., description="The categories of the tool.", min_length=1)
-    tags: List[str] = Field(..., description="The tags of the tool.", min_length=1)
-    required_envs: List[Tuple[str, str]] = Field(..., description="The required environment variables for the tool.")
-    text_input_sig: List[Tuple[str, str, str, str]] = Field(..., description="The text input signature of the tool. Each element is a tuple of (arg_name, arg_type, arg_default, arg_description).")
-    code_input_sig: List[Tuple[str, str, str, str]] = Field(..., description="The code input signature of the tool. Each element is a tuple of (arg_name, arg_type, arg_default, arg_description).")
-    output_sig: List[Tuple[str, str, str]] = Field(..., description="The output signature of the tool. Each element is a tuple of (output_name, output_type, output_description).")
-    examples: List[Dict[Literal["text_input", "code_input", "output"], Dict[str, Any]]] = Field(..., description="The examples of the tool.")
+    oss_dependencies: list[tuple[str, str, Optional[str]]] = Field(..., description="The implementation sources of the tool. For example, if the code is borrowed from another project, then it should be listed here. Each element is a tuple of (source_name, source_url, source license (None if unknown)).")
+    services_and_software: list[tuple[str, Optional[str]]] = Field(..., description="The services and software that the tool depends on. Each element is a tuple of (service_name, service_url).")
+    categories: list[Literal["Molecule", "Reaction", "General"]] = Field(..., description="The categories of the tool.", min_length=1)
+    tags: list[str] = Field(..., description="The tags of the tool.", min_length=1)
+    required_envs: list[tuple[str, str]] = Field(..., description="The required environment variables for the tool.")
+    text_input_sig: list[tuple[str, str, str, str]] = Field(..., description="The text input signature of the tool. Each element is a tuple of (arg_name, arg_type, arg_default, arg_description).")
+    code_input_sig: list[tuple[str, str, str, str]] = Field(..., description="The code input signature of the tool. Each element is a tuple of (arg_name, arg_type, arg_default, arg_description).")
+    output_sig: list[tuple[str, str, str]] = Field(..., description="The output signature of the tool. Each element is a tuple of (output_name, output_type, output_description).")
+    examples: list[dict[Literal["text_input", "code_input", "output"], dict[str, Any]]] = Field(..., description="The examples of the tool.")
 
     # Validate the entire 'examples' list once, *after* parsing.
     @field_validator("examples", mode="after")
@@ -63,7 +63,7 @@ class ToolMeta(BaseModel):
 
         return name
     
-    # allow populating 'version' via the class’s __version__ attribute
+    # allow populating 'version' via the class's __version__ attribute
     model_config = ConfigDict(populate_by_name=True)
 
 
@@ -108,8 +108,7 @@ class BaseTool(ABC):
             raise ChemMCPToolMetadataError(error_msg) from e
 
     @classmethod
-    def get_doc(cls, interface='code'):
-        assert interface in ('text', 'code'), "Interface '%s' is not supported. Please use 'text' or 'code'." % interface
+    def get_doc(cls, interface: Literal['text', 'code'] = 'code') -> str:
         inputs = ""
         for name, type_, default, description in (cls.code_input_sig if interface == 'code' else cls.text_input_sig):
             inputs += f"    {name} ({type_}) [default: {default}]: {description}\n"
@@ -126,17 +125,16 @@ Returns:
 """
         return doc
 
-    def __init__(self, init=True, interface='code') -> None:
-        assert interface in ('text', 'code'), "Interface '%s' is not supported. Please use 'text' or 'code'." % interface
+    def __init__(self, init: bool = True, interface: Literal['text', 'code'] = 'code') -> None:
         self.interface = interface
         super().__init__()
         if init:
             self._init_modules()
 
-    def _init_modules(self):
+    def _init_modules(self) -> None:
         pass
 
-    def __call__(self, *args, **kwargs):
+    def __call__(self, *args, **kwargs) -> Any:
         logger.debug("Calling `{}` in __call__".format(self.__class__.name))
         if self.interface == 'text':
             r = self.run_text(args[0])
@@ -147,10 +145,10 @@ Returns:
         logger.debug("Ending `{}` in __call__".format(self.__class__.name))
         return r
 
-    def run_text(self, query, *args, **kwargs):
+    def run_text(self, query: str, *args, **kwargs) -> Any:
         return self._run_text(query, *args, **kwargs)
     
-    def _run_text(self, query, *args, **kwargs):
+    def _run_text(self, query: str, *args, **kwargs) -> Any:
         # Check the signature of self._run_base
         sig = inspect.signature(self._run_base)
         params = list(sig.parameters.values())
@@ -161,12 +159,12 @@ Returns:
         else:
             raise NotImplementedError("Text interface is not implemented for this tool yet.")
     
-    def run_code(self, *args, **kwargs):
+    def run_code(self, *args, **kwargs) -> Any:
         return self._run_code(*args, **kwargs)
     
-    def _run_code(self, *args, **kwargs):
+    def _run_code(self, *args, **kwargs) -> Any:
         return self._run_base(*args, **kwargs)
     
     @abstractmethod
-    def _run_base(self, *args, **kwargs):
+    def _run_base(self, *args, **kwargs) -> Any:
         raise NotImplementedError

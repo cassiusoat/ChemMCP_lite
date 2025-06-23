@@ -1,20 +1,36 @@
-jupyter>=1.1.1
-litellm==1.65.8
-lmdb>=1.6.2
+# ChemMCP 核心依赖
+# 适用于 Python 3.11+
+
+# MCP 核心框架
 mcp[cli]>=1.6.0
-molbloom>=2.3.4
-pandas>=2.2.3
-pubchempy>=1.0.4
-rdchiral>=1.1.0
+
+# 化学计算核心库
 rdkit>=2024.9.6
-requests>=2.32.3
-rxn4chemistry>=1.14.0
-scikit-learn>=1.6.1
+rdchiral>=1.1.0
 selfies>=2.2.0
-sentencepiece>=0.2.0
-tavily-python>=0.7.0
-torch==2.5
-transformers>=4.51.3
-git+https://github.com/btyu/Uni-Core.git@ea7db06540c007158a216156d77595799e42ae0c#egg=uni_core
-docker>=7.1.0
 synspace>=1.0.0
+
+# 网络和API工具
+requests>=2.32.3
+pubchempy>=1.0.4
+tavily-python>=0.7.0
+
+# LLM集成
+litellm>=1.65.8
+
+# ============================================
+# 可选依赖 - 根据需要选择安装
+# ============================================
+
+# 方案1: 基础安装（推荐）
+# pip install -r requirements.txt
+# 支持17个工具，不包括AI相关工具
+
+# 方案2: 包含AI工具的完整安装
+# pip install -e .[ai]
+# 或者: pip install transformers>=4.20.0 torch>=1.9.0
+# 支持所有19个工具，包括MoleculeCaptioner和MoleculeGenerator
+
+# 方案3: 完整开发环境
+# pip install -e .[all,dev]
+# 包含所有依赖和开发工具

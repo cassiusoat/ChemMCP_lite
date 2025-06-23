@@ -2,7 +2,7 @@ import argparse
 import functools
 import inspect
 import logging
-from typing import List, Optional, Dict
+from typing import Optional
 from mcp.server.fastmcp import FastMCP
 
 from .errors import catch_errors
@@ -25,7 +25,7 @@ mcp_instance.tool = tool_with_catch
 
 
 class ChemMCPManager:
-    _tools: Dict[str, type] = {}
+    _tools: dict[str, type] = {}
 
     @staticmethod
     def register_tool(cls):
@@ -34,11 +34,11 @@ class ChemMCPManager:
         return cls
     
     @staticmethod
-    def get_registered_tools():
+    def get_registered_tools() -> list[str]:
         return list(ChemMCPManager._tools.keys())
     
     @staticmethod
-    def init_mcp_tools(mcp, tools: Optional[List[str]] = None):
+    def init_mcp_tools(mcp, tools: Optional[list[str]] = None) -> None:
         registered_tool_names = set(ChemMCPManager.get_registered_tools())
         
         if tools is None:
