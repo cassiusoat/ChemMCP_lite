@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/cassiusoat-chemmcp-lite-badge.png)](https://mseep.ai/app/cassiusoat-chemmcp-lite)
+
 # ChemMCP - 化学分子计算平台
 
 ChemMCP是一个基于模型上下文协议(MCP)的化学分子计算工具集合，提供19个专业的化学分子处理工具。
